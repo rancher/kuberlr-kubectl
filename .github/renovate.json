@@ -9,6 +9,11 @@
     "release/v5.x"
   ],
   "prHourlyLimit": 24,
+  "github-actions": {
+    "managerFilePatterns": [
+      "/(^|/)workflow-templates/[^/]+\\.ya?ml\\.tmpl$/"
+    ]
+  },
   "packageRules": [
     {
       "matchBaseBranches": ["main"],
@@ -31,25 +36,6 @@
       "extends": ["github>rancher/renovate-config:rancher-2.12#release"]
     },
     {
-      "description": "Using allowedVersions ensures that the upstream range does not block patch bumps.",
-      "matchDepNames": [
-        "kubernetes/kubernetes"
-      ],
-      "separateMinorPatch": true,
-      "allowedVersions": ">=1.28.0"
-    },
-    {
-      "description": "Disable major and minor updates",
-      "matchDepNames": [
-        "kubernetes/kubernetes"
-      ],
-      "matchUpdateTypes": [
-        "major",
-        "minor"
-      ],
-      "enabled": false
-    },
-    {
       "groupName": "GitHub Workflow Actions",
       "groupSlug": "gha-deps",
       "matchManagers": [
@@ -64,11 +50,15 @@
       ]
     },
     {
-      "groupName": "Kubectl Dep Versions",
-      "groupSlug": "kubectl-bumps",
-      "matchDepNames": [
-        "kubernetes/kubernetes"
-      ]
+      "description": "Patch and minor updates automerge",
+      "matchBaseBranches": [
+        "main",
+        "release/v8.x",
+        "release/v7.x",
+        "release/v6.x",
+        "release/v5.x"
+      ],
+      "extends": ["github>rancher/renovate-config:automerge#release"]
     }
   ]
 }
